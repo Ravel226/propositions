@@ -161,7 +161,23 @@ footer .wrap{display:grid;gap:10px}
 .atlas-svg .drop-shine{fill:none;stroke:var(--brand-ink);stroke-width:6;stroke-linecap:round;opacity:.55}
 .atlas-svg .ripple{fill:none;stroke:var(--brand);stroke-width:2;opacity:0}
 
-/* Clinique Raiss: the 24 h dial */
+/* Clinique Raiss: the lobby directory, then the 24 h dial in the visit section */
+.dir{justify-self:stretch;max-width:520px}
+.dir-title{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .dir-title{letter-spacing:0;text-transform:none;font-size:15px}
+.dir-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.dir-row{position:relative;padding:14px 0 13px}
+.dir-rule{position:absolute;inset-inline:0;top:0;height:1px;background:var(--ink);opacity:.22}
+.dir-row:first-child .dir-rule{opacity:.6}
+.dir-rc{display:grid;gap:2px}
+.dir-name{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.25}
+.dir-desc{font-size:15px;color:var(--muted)}
+.dir-figs{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;font-size:15px;color:var(--muted)}
+.dir-figs b{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1;color:var(--ink);margin-inline-end:6px;font-variant-numeric:tabular-nums}
+.gs-wait .dir{visibility:hidden}
+.srule{display:block;height:1px;background:var(--ink);opacity:.22;margin-bottom:30px}
+.visit-col{display:grid;gap:28px;min-width:0}
+.visit-dial .dial svg{max-width:260px}
 .dial svg{display:block;width:100%;height:auto;max-width:380px;margin-inline:auto}
 .dial-track{fill:none;stroke:var(--line);stroke-width:6}
 .dial-ring{fill:none;stroke:var(--brand);stroke-width:6;stroke-linecap:round}
@@ -263,7 +279,7 @@ html[lang="ar"] .floor-list li{font-size:14px}
   <div class="wrap">
     <div class="head reveal"><span class="eyebrow">معلومات عملية</span><h2>الزيارة</h2></div>
     <div class="visit">
-      <div class="reveal"><table class="hours"><caption class="sr">أوقات العمل</caption><tbody><tr data-dow="1"><th scope="row">الإثنين</th><td class="">09:00 – 18:00</td></tr><tr data-dow="2"><th scope="row">الثلاثاء</th><td class="">09:00 – 18:00</td></tr><tr data-dow="3"><th scope="row">الأربعاء</th><td class="">09:00 – 18:00</td></tr><tr data-dow="4"><th scope="row">الخميس</th><td class="">09:00 – 18:00</td></tr><tr data-dow="5"><th scope="row">الجمعة</th><td class="">09:00 – 18:00</td></tr><tr data-dow="6"><th scope="row">السبت</th><td class="">09:00 – 14:00</td></tr><tr data-dow="0"><th scope="row">الأحد</th><td class="shut">مغلق</td></tr></tbody></table></div>
+      <div class="visit-col"><div class="reveal"><table class="hours"><caption class="sr">أوقات العمل</caption><tbody><tr data-dow="1"><th scope="row">الإثنين</th><td class="">09:00 – 18:00</td></tr><tr data-dow="2"><th scope="row">الثلاثاء</th><td class="">09:00 – 18:00</td></tr><tr data-dow="3"><th scope="row">الأربعاء</th><td class="">09:00 – 18:00</td></tr><tr data-dow="4"><th scope="row">الخميس</th><td class="">09:00 – 18:00</td></tr><tr data-dow="5"><th scope="row">الجمعة</th><td class="">09:00 – 18:00</td></tr><tr data-dow="6"><th scope="row">السبت</th><td class="">09:00 – 14:00</td></tr><tr data-dow="0"><th scope="row">الأحد</th><td class="shut">مغلق</td></tr></tbody></table></div></div>
       <div class="card reveal">
         <dl>
           <dt>العنوان</dt><dd>فضاء بلفيدير، الطابق الثالث، شارع علال بن عبد الله، فاس</dd>
@@ -361,7 +377,22 @@ html[lang="ar"] .floor-list li{font-size:14px}
 
   function below(el) { return el.getBoundingClientRect().top > innerHeight * 0.92; }
 
+  function heroInRaiss(g, undo) {
+    // Thesis: headline lines rise out of a mask (700 ms expo.out, +80 ms a line), lead 200 ms later, buttons at 300 ms.
+    var hero = document.querySelector(".hero"), h1 = hero.querySelector("h1");
+    if (window.SplitText) {
+      var split = window.SplitText.create(h1, { type: "lines", mask: "lines", aria: "auto", autoSplit: true,
+        onSplit: function (self) { return g.from(self.lines, { yPercent: 105, duration: 0.7, ease: "expo.out", stagger: 0.08 }); } });
+      undo.push(function () { split.revert(); });
+    } else {
+      g.from(h1, { autoAlpha: 0, duration: 0.5, ease: "power3.out" });
+    }
+    g.from(hero.querySelector(".lead"), { y: 12, autoAlpha: 0, duration: 0.5, ease: "power3.out", delay: 0.2 });
+    g.from(hero.querySelector(".ctas"), { autoAlpha: 0, duration: 0.4, ease: "power3.out", delay: 0.3 });
+  }
+
   function heroIn(g, undo) {
+    if (variant === "raiss") return heroInRaiss(g, undo);
     var hero = document.querySelector(".hero"), h1 = hero.querySelector("h1");
     var tl = g.timeline({ defaults: { ease: "expo.out" } });
     if (window.SplitText) {
@@ -375,7 +406,19 @@ html[lang="ar"] .floor-list li{font-size:14px}
     return tl;
   }
 
+  function sectionsRaiss(g, ST, rtl) {
+    // Thesis: each later section's rule draws (600 ms expo.out), then its content rises 16 px (500 ms power3.out, +60 ms each), once.
+    g.utils.toArray("main .section").filter(below).forEach(function (sec) {
+      var rule = sec.querySelector(".srule"), items = g.utils.toArray(sec.querySelectorAll(".reveal"));
+      var tl = g.timeline({ paused: true });
+      if (rule) tl.fromTo(rule, { scaleX: 0, transformOrigin: rtl ? "right center" : "left center" }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0);
+      if (items.length) tl.fromTo(items, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out", stagger: 0.06, clearProps: "transform" }, rule ? 0.12 : 0);
+      ST.create({ trigger: sec, start: "top 85%", once: true, onEnter: function () { tl.play(); } });
+    });
+  }
+
   function reveals(g, ST) {
+    if (variant === "raiss") return sectionsRaiss(g, ST, getComputedStyle(root).direction === "rtl");
     var els = g.utils.toArray(".reveal").filter(below);
     if (!els.length) return;
     if (variant === "ryad") {
@@ -439,12 +482,34 @@ html[lang="ar"] .floor-list li{font-size:14px}
       g.to([drop, shine], { y: 46, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     },
     raiss: function (g, ST) {
+      var rtl = getComputedStyle(root).direction === "rtl";
+      // The lobby directory. Thesis, variant B: each rule draws (600 ms expo.out, +60 ms each), its row rises 12 px
+      // 120 ms later (450 ms power3.out), 18 counts once. Plays on arrival when on screen, else when it comes into view.
+      var dir = document.querySelector(".dir");
+      if (dir) {
+        var t0 = dir.getBoundingClientRect().top < innerHeight * 0.85 ? 0.3 : 0;
+        var num = dir.querySelector("[data-dir-count]"), end = num ? parseFloat(num.getAttribute("data-dir-count")) : 0, o = { v: 0 };
+        var tl = g.timeline({ paused: true, defaults: { ease: "power3.out" } });
+        tl.fromTo(dir.querySelector(".dir-title"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, t0)
+          .fromTo(dir.querySelectorAll(".dir-rule"), { scaleX: 0, transformOrigin: rtl ? "right center" : "left center" }, { scaleX: 1, duration: 0.6, ease: "expo.out", stagger: 0.06 }, t0)
+          .fromTo(dir.querySelectorAll(".dir-rc"), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.06 }, t0 + 0.12);
+        if (num && isFinite(end)) {
+          num.textContent = "0";
+          tl.to(o, { v: end, duration: 0.6, onUpdate: function () { num.textContent = Math.round(o.v); } }, t0 + 0.3);
+        }
+        ST.create({ trigger: dir, start: "top 85%", once: true, onEnter: function () { tl.play(); } });
+      }
+      // The 24 h dial, now in the visit section: its ring draws and its hand turns to the time in Fes, once, when it comes into view.
       var ring = document.querySelector(".dial-ring"), hand = document.querySelector(".dial-hand");
-      var len = 2 * Math.PI * 108, n = fesNow();
-      g.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: "expo.out", delay: 0.2 });
-      g.from(".dial-tick", { autoAlpha: 0, duration: 0.3, stagger: 0.025, ease: "power2.out", delay: 0.25 });
-      hand.removeAttribute("transform");
-      g.fromTo(hand, { rotation: 0, svgOrigin: "120 120" }, { rotation: dialAngle(n), svgOrigin: "120 120", duration: 1.4, ease: "expo.out", delay: 0.35 });
+      if (ring && hand) {
+        var len = 2 * Math.PI * 108, n = fesNow();
+        hand.removeAttribute("transform");
+        var dl = g.timeline({ paused: true });
+        dl.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: "expo.out" }, 0)
+          .fromTo(".dial-tick", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, stagger: 0.025, ease: "power2.out" }, 0.05)
+          .fromTo(hand, { rotation: 0, svgOrigin: "120 120" }, { rotation: dialAngle(n), svgOrigin: "120 120", duration: 1.4, ease: "expo.out" }, 0.15);
+        ST.create({ trigger: ".dial", start: "top 85%", once: true, onEnter: function () { dl.play(); } });
+      }
     },
     ryad: function (g, ST) {
       var box = document.querySelector(".lightbox"), bar = box.querySelector(".scanbar"), film = box.querySelector(".film");
@@ -503,13 +568,17 @@ html[lang="ar"] .floor-list li{font-size:14px}
     }, function (ctx) {
       var c = ctx.conditions, undo = [];
       root.classList.remove("gs-wait");
-      if (!c.motion) return;
+      if (!c.motion) {
+        // Raiss thesis, reduced motion: no movement, the first screen only fades in (200 ms, linear).
+        if (variant === "raiss") g.from([".hero h1", ".hero [data-hero]", ".dir"], { autoAlpha: 0, duration: 0.2, ease: "none" });
+        return;
+      }
       root.classList.add("gs");
       heroIn(g, undo);
       reveals(g, ST);
       journey(g, ST, c.wide);
       counters(g, ST);
-      if (c.fine) magnetic(g, undo);
+      if (c.fine && variant !== "raiss") magnetic(g, undo);
       if (VARIANTS[variant]) VARIANTS[variant](g, ST, c, undo);
       return function () {
         root.classList.remove("gs");

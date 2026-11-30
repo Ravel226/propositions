@@ -161,7 +161,23 @@ footer .wrap{display:grid;gap:10px}
 .atlas-svg .drop-shine{fill:none;stroke:var(--brand-ink);stroke-width:6;stroke-linecap:round;opacity:.55}
 .atlas-svg .ripple{fill:none;stroke:var(--brand);stroke-width:2;opacity:0}
 
-/* Clinique Raiss: the 24 h dial */
+/* Clinique Raiss: the lobby directory, then the 24 h dial in the visit section */
+.dir{justify-self:stretch;max-width:520px}
+.dir-title{display:flex;justify-content:space-between;gap:12px;margin:0;padding-bottom:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html[lang="ar"] .dir-title{letter-spacing:0;text-transform:none;font-size:15px}
+.dir-list{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
+.dir-row{position:relative;padding:14px 0 13px}
+.dir-rule{position:absolute;inset-inline:0;top:0;height:1px;background:var(--ink);opacity:.22}
+.dir-row:first-child .dir-rule{opacity:.6}
+.dir-rc{display:grid;gap:2px}
+.dir-name{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.25}
+.dir-desc{font-size:15px;color:var(--muted)}
+.dir-figs{display:flex;flex-wrap:wrap;gap:8px 24px;margin:16px 0 0;font-size:15px;color:var(--muted)}
+.dir-figs b{font-family:var(--font-display);font-size:26px;font-weight:600;line-height:1;color:var(--ink);margin-inline-end:6px;font-variant-numeric:tabular-nums}
+.gs-wait .dir{visibility:hidden}
+.srule{display:block;height:1px;background:var(--ink);opacity:.22;margin-bottom:30px}
+.visit-col{display:grid;gap:28px;min-width:0}
+.visit-dial .dial svg{max-width:260px}
 .dial svg{display:block;width:100%;height:auto;max-width:380px;margin-inline:auto}
 .dial-track{fill:none;stroke:var(--line);stroke-width:6}
 .dial-ring{fill:none;stroke:var(--brand);stroke-width:6;stroke-linecap:round}
@@ -233,14 +249,42 @@ html[lang="ar"] .floor-list li{font-size:14px}
       <div class="hero-copy">
         <p class="status" id="status" data-hero>Horaires plus bas</p>
         <p class="eyebrow" data-hero>Polyclinique · Avenue Allal Ben Abdellah</p>
-        <h1>Ouverte jour et nuit, toute l&#x27;année.</h1>
-        <p class="lead" data-hero>Chirurgie, médecine, urgences et dialyse au même endroit, au centre de Fès. Le Dr Mohamed Raiss et son équipe vous accueillent 24 h/24.</p>
+        <h1>Cinq pôles de soins, au même endroit.</h1>
+        <p class="lead" data-hero>Chirurgie, médecine, urgences, dialyse et radiologie au centre de Fès. Le Dr Mohamed Raiss et son équipe vous accueillent 24 h/24.</p>
         <div class="ctas" data-hero>
           <a class="btn btn-primary" href="tel:+212535621100"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M5 3.5h3.2l1.9 4.8-2.4 1.5a11.5 11.5 0 0 0 6.5 6.5l1.5-2.4 4.8 1.9V19a1.9 1.9 0 0 1-2 1.9A16.5 16.5 0 0 1 3.1 5.5 1.9 1.9 0 0 1 5 3.5z"/></svg><span>Appeler · <bdi dir="ltr">05 35 62 11 00</bdi></span></a>
           <a class="btn btn-ghost" href="https://www.google.com/maps/place/Clinique+raiss/data=!4m7!3m6!1s0xd9f8b3c93b5f725:0xd1a52c1f2e4d91a6!8m2!3d34.0336994!4d-5.0069221!16s%2Fg%2F1hf67rq3m!19sChIJJfe1kzyLnw0RppFNLh8spdE?authuser=0&amp;hl=fr&amp;g_ep=EgoyMDI2MTExOC4xIJJjKgBIAVAD&amp;rclk=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linejoin="round" d="M12 21s-6.8-6-6.8-11.3a6.8 6.8 0 0 1 13.6 0C18.8 15 12 21 12 21z"/><circle cx="12" cy="9.6" r="2.4"/></g></svg><span>Itinéraire</span></a>
         </div>
       </div>
-      <figure class="hero-visual dial" style="margin:0">
+      <div class="hero-visual dir" role="region" aria-labelledby="dir-t">
+  <p class="dir-title"><span id="dir-t">Les pôles de la clinique</span><span>5</span></p>
+  <ul class="dir-list"><li class="dir-row"><i class="dir-rule" aria-hidden="true"></i><div class="dir-rc"><span class="dir-name">Clinique médico-chirurgicale</span><span class="dir-desc">Hospitalisation et interventions programmées.</span></div></li><li class="dir-row"><i class="dir-rule" aria-hidden="true"></i><div class="dir-rc"><span class="dir-name">Réanimation et urgences</span><span class="dir-desc">Accueil des urgences à toute heure.</span></div></li><li class="dir-row"><i class="dir-rule" aria-hidden="true"></i><div class="dir-rc"><span class="dir-name">Centre de néphrodialyse</span><span class="dir-desc">Séances de dialyse sur place.</span></div></li><li class="dir-row"><i class="dir-rule" aria-hidden="true"></i><div class="dir-rc"><span class="dir-name">Centre de radiologie</span><span class="dir-desc">Imagerie médicale sur place.</span></div></li><li class="dir-row"><i class="dir-rule" aria-hidden="true"></i><div class="dir-rc"><span class="dir-name">Chirurgie ambulatoire</span><span class="dir-desc">Intervention et sortie le même jour.</span></div></li></ul>
+  <p class="dir-figs"><span><b data-dir-count="18">18</b>spécialités</span><span><b>4</b>familles de soins</span></p>
+</div>
+    </div>
+  </section>
+  
+  <section class="section" id="services">
+  <div class="wrap">
+    <i class="srule" aria-hidden="true"></i>
+    <div class="head reveal"><span class="eyebrow">Services</span><h2>Les 18 spécialités</h2></div>
+    <div class="filters reveal" role="group" aria-label="Filtrer les spécialités" hidden><button type="button" data-g="all" aria-pressed="true">Toutes</button><button type="button" data-g="chir" aria-pressed="false">Chirurgie</button><button type="button" data-g="med" aria-pressed="false">Médecine</button><button type="button" data-g="fe" aria-pressed="false">Femme et enfant</button><button type="button" data-g="rea" aria-pressed="false">Anesthésie et réanimation</button></div>
+    <ul class="specs reveal"><li class="spec" data-g="chir">Chirurgie générale et viscérale</li><li class="spec" data-g="chir">Chirurgie par cœlioscopie</li><li class="spec" data-g="chir">Chirurgie endocrinienne et thyroïdienne</li><li class="spec" data-g="chir">Chirurgie vasculaire</li><li class="spec" data-g="chir">Chirurgie thoracique</li><li class="spec" data-g="chir">Neurochirurgie</li><li class="spec" data-g="chir">Orthopédie et traumatologie</li><li class="spec" data-g="chir">Urologie</li><li class="spec" data-g="chir">Proctologie</li><li class="spec" data-g="chir">ORL</li><li class="spec" data-g="med">Gastro-entérologie</li><li class="spec" data-g="med">Médecine interne</li><li class="spec" data-g="med">Néphrologie et dialyse</li><li class="spec" data-g="med">Radiologie</li><li class="spec" data-g="fe">Gynécologie-obstétrique</li><li class="spec" data-g="fe">Pédiatrie</li><li class="spec" data-g="rea">Anesthésie</li><li class="spec" data-g="rea">Réanimation</li></ul>
+  </div>
+</section>
+  <section class="section alt" id="parcours">
+  <div class="wrap">
+    <i class="srule" aria-hidden="true"></i>
+    <div class="head reveal"><span class="eyebrow">Parcours</span><h2>Votre parcours à la clinique</h2></div>
+    <div class="journey-wrap"><div class="jline" aria-hidden="true"><i></i></div><ol class="journey"><li class="step"><h3>Admission</h3><p>Carte d&#x27;identité, carte de mutuelle et documents médicaux.</p></li><li class="step"><h3>Consultation et examens</h3><p>Avec le spécialiste, radiologie sur place si besoin.</p></li><li class="step"><h3>Soins ou intervention</h3><p>Hospitalisation ou chirurgie ambulatoire.</p></li><li class="step"><h3>Sortie et suivi</h3><p>Compte rendu et rendez-vous de contrôle.</p></li></ol></div>
+  </div>
+</section>
+  <section class="section" id="infos">
+  <div class="wrap">
+    <i class="srule" aria-hidden="true"></i>
+    <div class="head reveal"><span class="eyebrow">Infos pratiques</span><h2>Venir sur place</h2></div>
+    <div class="visit">
+      <div class="visit-col"><div class="reveal"><table class="hours"><caption class="sr">Horaires</caption><tbody><tr data-dow="1"><th scope="row">Lundi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="2"><th scope="row">Mardi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="3"><th scope="row">Mercredi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="4"><th scope="row">Jeudi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="5"><th scope="row">Vendredi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="6"><th scope="row">Samedi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="0"><th scope="row">Dimanche</th><td class="">Ouvert 24 h/24</td></tr></tbody></table></div><div class="reveal visit-dial"><figure class="dial" style="margin:0">
   <svg viewBox="0 0 240 240" aria-hidden="true">
     <circle class="dial-track" cx="120" cy="120" r="108"/>
     <circle class="dial-ring" cx="120" cy="120" r="108" transform="rotate(-90 120 120)"/>
@@ -249,30 +293,7 @@ html[lang="ar"] .floor-list li{font-size:14px}
     <circle class="dial-pin" cx="120" cy="120" r="6"/>
   </svg>
   <figcaption class="dial-cap" id="dial-cap">Ouverte 24 h/24, 7 jours sur 7.</figcaption>
-</figure>
-    </div>
-  </section>
-  <section class="figures" aria-label="Chiffres"><div class="wrap"><div class="figure"><b class="num">24 h/24</b><span>et 7 jours sur 7</span></div><div class="figure"><b class="num"><span data-count="5">5</span></b><span>pôles de soins</span></div><div class="figure"><b class="num"><span data-count="18">18</span></b><span>spécialités</span></div></div></section>
-  <section class="section" id="services">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Services</span><h2>Les pôles de la clinique</h2></div>
-    <ul class="svc n5"><li class="reveal"><h3>Clinique médico-chirurgicale</h3><p>Hospitalisation et interventions programmées.</p></li><li class="reveal"><h3>Réanimation et urgences</h3><p>Accueil des urgences à toute heure.</p></li><li class="reveal"><h3>Centre de néphrodialyse</h3><p>Séances de dialyse sur place.</p></li><li class="reveal"><h3>Centre de radiologie</h3><p>Imagerie médicale sur place.</p></li><li class="reveal"><h3>Chirurgie ambulatoire</h3><p>Intervention et sortie le même jour.</p></li></ul>
-    <div class="head head-sub reveal"><h2>Les 18 spécialités</h2></div>
-    <div class="filters" role="group" aria-label="Filtrer les spécialités" hidden><button type="button" data-g="all" aria-pressed="true">Toutes</button><button type="button" data-g="chir" aria-pressed="false">Chirurgie</button><button type="button" data-g="med" aria-pressed="false">Médecine</button><button type="button" data-g="fe" aria-pressed="false">Femme et enfant</button><button type="button" data-g="rea" aria-pressed="false">Anesthésie et réanimation</button></div>
-    <ul class="specs"><li class="spec" data-g="chir">Chirurgie générale et viscérale</li><li class="spec" data-g="chir">Chirurgie par cœlioscopie</li><li class="spec" data-g="chir">Chirurgie endocrinienne et thyroïdienne</li><li class="spec" data-g="chir">Chirurgie vasculaire</li><li class="spec" data-g="chir">Chirurgie thoracique</li><li class="spec" data-g="chir">Neurochirurgie</li><li class="spec" data-g="chir">Orthopédie et traumatologie</li><li class="spec" data-g="chir">Urologie</li><li class="spec" data-g="chir">Proctologie</li><li class="spec" data-g="chir">ORL</li><li class="spec" data-g="med">Gastro-entérologie</li><li class="spec" data-g="med">Médecine interne</li><li class="spec" data-g="med">Néphrologie et dialyse</li><li class="spec" data-g="med">Radiologie</li><li class="spec" data-g="fe">Gynécologie-obstétrique</li><li class="spec" data-g="fe">Pédiatrie</li><li class="spec" data-g="rea">Anesthésie</li><li class="spec" data-g="rea">Réanimation</li></ul>
-  </div>
-</section>
-  <section class="section alt" id="parcours">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Parcours</span><h2>Votre parcours à la clinique</h2></div>
-    <div class="journey-wrap"><div class="jline" aria-hidden="true"><i></i></div><ol class="journey"><li class="step"><h3>Admission</h3><p>Carte d&#x27;identité, carte de mutuelle et documents médicaux.</p></li><li class="step"><h3>Consultation et examens</h3><p>Avec le spécialiste, radiologie sur place si besoin.</p></li><li class="step"><h3>Soins ou intervention</h3><p>Hospitalisation ou chirurgie ambulatoire.</p></li><li class="step"><h3>Sortie et suivi</h3><p>Compte rendu et rendez-vous de contrôle.</p></li></ol></div>
-  </div>
-</section>
-  <section class="section" id="infos">
-  <div class="wrap">
-    <div class="head reveal"><span class="eyebrow">Infos pratiques</span><h2>Venir sur place</h2></div>
-    <div class="visit">
-      <div class="reveal"><table class="hours"><caption class="sr">Horaires</caption><tbody><tr data-dow="1"><th scope="row">Lundi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="2"><th scope="row">Mardi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="3"><th scope="row">Mercredi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="4"><th scope="row">Jeudi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="5"><th scope="row">Vendredi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="6"><th scope="row">Samedi</th><td class="">Ouvert 24 h/24</td></tr><tr data-dow="0"><th scope="row">Dimanche</th><td class="">Ouvert 24 h/24</td></tr></tbody></table></div>
+</figure></div></div>
       <div class="card reveal">
         <dl>
           <dt>Adresse</dt><dd>16, avenue Allal Ben Abdellah, Fès</dd>
@@ -286,6 +307,7 @@ html[lang="ar"] .floor-list li{font-size:14px}
 </section>
   <section class="section alt" id="questions">
   <div class="wrap">
+    <i class="srule" aria-hidden="true"></i>
     <div class="head reveal"><span class="eyebrow">Questions</span><h2>Questions fréquentes</h2></div>
     <div class="faq"><details class="reveal"><summary>La clinique reçoit-elle les urgences la nuit ?</summary><p>Oui. Le pôle réanimation et urgences est ouvert 24 h/24, 7 jours sur 7.</p></details><details class="reveal"><summary>Peut-on payer par carte ?</summary><p>Oui, cartes de crédit et de débit acceptées.</p></details></div>
   </div>
@@ -370,7 +392,22 @@ html[lang="ar"] .floor-list li{font-size:14px}
 
   function below(el) { return el.getBoundingClientRect().top > innerHeight * 0.92; }
 
+  function heroInRaiss(g, undo) {
+    // Thesis: headline lines rise out of a mask (700 ms expo.out, +80 ms a line), lead 200 ms later, buttons at 300 ms.
+    var hero = document.querySelector(".hero"), h1 = hero.querySelector("h1");
+    if (window.SplitText) {
+      var split = window.SplitText.create(h1, { type: "lines", mask: "lines", aria: "auto", autoSplit: true,
+        onSplit: function (self) { return g.from(self.lines, { yPercent: 105, duration: 0.7, ease: "expo.out", stagger: 0.08 }); } });
+      undo.push(function () { split.revert(); });
+    } else {
+      g.from(h1, { autoAlpha: 0, duration: 0.5, ease: "power3.out" });
+    }
+    g.from(hero.querySelector(".lead"), { y: 12, autoAlpha: 0, duration: 0.5, ease: "power3.out", delay: 0.2 });
+    g.from(hero.querySelector(".ctas"), { autoAlpha: 0, duration: 0.4, ease: "power3.out", delay: 0.3 });
+  }
+
   function heroIn(g, undo) {
+    if (variant === "raiss") return heroInRaiss(g, undo);
     var hero = document.querySelector(".hero"), h1 = hero.querySelector("h1");
     var tl = g.timeline({ defaults: { ease: "expo.out" } });
     if (window.SplitText) {
@@ -384,7 +421,19 @@ html[lang="ar"] .floor-list li{font-size:14px}
     return tl;
   }
 
+  function sectionsRaiss(g, ST, rtl) {
+    // Thesis: each later section's rule draws (600 ms expo.out), then its content rises 16 px (500 ms power3.out, +60 ms each), once.
+    g.utils.toArray("main .section").filter(below).forEach(function (sec) {
+      var rule = sec.querySelector(".srule"), items = g.utils.toArray(sec.querySelectorAll(".reveal"));
+      var tl = g.timeline({ paused: true });
+      if (rule) tl.fromTo(rule, { scaleX: 0, transformOrigin: rtl ? "right center" : "left center" }, { scaleX: 1, duration: 0.6, ease: "expo.out" }, 0);
+      if (items.length) tl.fromTo(items, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out", stagger: 0.06, clearProps: "transform" }, rule ? 0.12 : 0);
+      ST.create({ trigger: sec, start: "top 85%", once: true, onEnter: function () { tl.play(); } });
+    });
+  }
+
   function reveals(g, ST) {
+    if (variant === "raiss") return sectionsRaiss(g, ST, getComputedStyle(root).direction === "rtl");
     var els = g.utils.toArray(".reveal").filter(below);
     if (!els.length) return;
     if (variant === "ryad") {
@@ -448,12 +497,34 @@ html[lang="ar"] .floor-list li{font-size:14px}
       g.to([drop, shine], { y: 46, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
     },
     raiss: function (g, ST) {
+      var rtl = getComputedStyle(root).direction === "rtl";
+      // The lobby directory. Thesis, variant B: each rule draws (600 ms expo.out, +60 ms each), its row rises 12 px
+      // 120 ms later (450 ms power3.out), 18 counts once. Plays on arrival when on screen, else when it comes into view.
+      var dir = document.querySelector(".dir");
+      if (dir) {
+        var t0 = dir.getBoundingClientRect().top < innerHeight * 0.85 ? 0.3 : 0;
+        var num = dir.querySelector("[data-dir-count]"), end = num ? parseFloat(num.getAttribute("data-dir-count")) : 0, o = { v: 0 };
+        var tl = g.timeline({ paused: true, defaults: { ease: "power3.out" } });
+        tl.fromTo(dir.querySelector(".dir-title"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, t0)
+          .fromTo(dir.querySelectorAll(".dir-rule"), { scaleX: 0, transformOrigin: rtl ? "right center" : "left center" }, { scaleX: 1, duration: 0.6, ease: "expo.out", stagger: 0.06 }, t0)
+          .fromTo(dir.querySelectorAll(".dir-rc"), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, stagger: 0.06 }, t0 + 0.12);
+        if (num && isFinite(end)) {
+          num.textContent = "0";
+          tl.to(o, { v: end, duration: 0.6, onUpdate: function () { num.textContent = Math.round(o.v); } }, t0 + 0.3);
+        }
+        ST.create({ trigger: dir, start: "top 85%", once: true, onEnter: function () { tl.play(); } });
+      }
+      // The 24 h dial, now in the visit section: its ring draws and its hand turns to the time in Fes, once, when it comes into view.
       var ring = document.querySelector(".dial-ring"), hand = document.querySelector(".dial-hand");
-      var len = 2 * Math.PI * 108, n = fesNow();
-      g.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: "expo.out", delay: 0.2 });
-      g.from(".dial-tick", { autoAlpha: 0, duration: 0.3, stagger: 0.025, ease: "power2.out", delay: 0.25 });
-      hand.removeAttribute("transform");
-      g.fromTo(hand, { rotation: 0, svgOrigin: "120 120" }, { rotation: dialAngle(n), svgOrigin: "120 120", duration: 1.4, ease: "expo.out", delay: 0.35 });
+      if (ring && hand) {
+        var len = 2 * Math.PI * 108, n = fesNow();
+        hand.removeAttribute("transform");
+        var dl = g.timeline({ paused: true });
+        dl.fromTo(ring, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 1.2, ease: "expo.out" }, 0)
+          .fromTo(".dial-tick", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, stagger: 0.025, ease: "power2.out" }, 0.05)
+          .fromTo(hand, { rotation: 0, svgOrigin: "120 120" }, { rotation: dialAngle(n), svgOrigin: "120 120", duration: 1.4, ease: "expo.out" }, 0.15);
+        ST.create({ trigger: ".dial", start: "top 85%", once: true, onEnter: function () { dl.play(); } });
+      }
     },
     ryad: function (g, ST) {
       var box = document.querySelector(".lightbox"), bar = box.querySelector(".scanbar"), film = box.querySelector(".film");
@@ -512,13 +583,17 @@ html[lang="ar"] .floor-list li{font-size:14px}
     }, function (ctx) {
       var c = ctx.conditions, undo = [];
       root.classList.remove("gs-wait");
-      if (!c.motion) return;
+      if (!c.motion) {
+        // Raiss thesis, reduced motion: no movement, the first screen only fades in (200 ms, linear).
+        if (variant === "raiss") g.from([".hero h1", ".hero [data-hero]", ".dir"], { autoAlpha: 0, duration: 0.2, ease: "none" });
+        return;
+      }
       root.classList.add("gs");
       heroIn(g, undo);
       reveals(g, ST);
       journey(g, ST, c.wide);
       counters(g, ST);
-      if (c.fine) magnetic(g, undo);
+      if (c.fine && variant !== "raiss") magnetic(g, undo);
       if (VARIANTS[variant]) VARIANTS[variant](g, ST, c, undo);
       return function () {
         root.classList.remove("gs");
